@@ -1,0 +1,111 @@
+/*
+Definition of singly linked list:
+class ListNode{
+  public:
+    int data;
+    ListNode *next;
+    ListNode() : data(0), next(nullptr) {}
+    ListNode(int x) : data(x), next(nullptr) {}
+    ListNode(int x, ListNode *next) : data(x), next(next) {}
+};
+*/
+
+class Solution {
+    public:
+        ListNode* deleteNodeWithValueX(ListNode* &head, int X) {
+           if(head==nullptr){ return nullptr;}
+           ListNode* temp=head;
+           ListNode* prev=nullptr;
+           if(head->data==X){
+            head=head->next;
+            temp->next=nullptr;
+            delete temp;
+            temp=nullptr;
+            return head;
+           }
+           while(temp!=nullptr){
+            
+            if(temp->data==X){
+                prev->next=prev->next->next;
+                break;
+            }
+            prev=temp;
+            temp=temp->next;
+           }
+           delete temp;
+           temp=nullptr;
+           return head;
+        }
+};
+
+
+//FOR DELETING ALL OCCURENCES OF X AND NOT JUST THE FIRST OCCURENCE
+ListNode* deleteNodeWithValueX(ListNode* &head, int X) {
+           if(head==nullptr){ return nullptr;}
+           ListNode* temp=head;
+           ListNode* prev=nullptr;
+           if(head->data==X){
+            head=head->next;
+            temp->next=nullptr;
+            delete temp;
+           }
+           while(temp!=nullptr){
+            
+            if(temp->data==X){
+                prev->next=temp->next;
+                delete temp;
+                temp=prev->next;
+            }
+            prev=temp;
+            temp=temp->next;
+           }
+           
+           return head;
+        }
+
+
+//FOR CIRCULAR ll
+class Solution {
+public:
+    ListNode* deleteNodeCircular(ListNode* &head, int X) {
+        if (head == nullptr) return nullptr;
+
+        // Case 1: Single-node circular list
+        if (head->next == head) {
+            if (head->data == X) {
+                delete head;
+                head = nullptr;
+            }
+            return head;
+        }
+
+        // Case 2: Head node has value X (multi-node list)
+        if (head->data == X) {
+            ListNode* tail = head;
+            while (tail->next != head) {
+                tail = tail->next;
+            }
+            ListNode* temp = head;
+            head = head->next;
+            tail->next = head; // Reconnect tail to the new head
+            delete temp;
+            return head;
+        }
+
+        // Case 3: Search the remaining nodes until we wrap back to head
+        ListNode* prev = head;
+        ListNode* temp = head->next;
+
+        while (temp != head) {
+            if (temp->data == X) {
+                prev->next = temp->next; // Works even if temp is the tail (temp->next == head)
+                delete temp;
+                break;
+            }
+            prev = temp;
+            temp = temp->next;
+        }
+
+        return head;
+    }
+};
