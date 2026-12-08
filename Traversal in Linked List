@@ -1,0 +1,72 @@
+
+class Solution {
+public:
+    vector<int> LLTraversal(ListNode *head) {
+        vector<int> vec;
+        if(head==nullptr){return vec;}
+        ListNode* temp=head;
+        while(temp!=nullptr){
+            vec.push_back(temp->data);
+            temp=temp->next;
+        }
+        return vec;
+    }
+};
+
+
+
+//IF WANT REVERSED VEC
+1) USING STACK
+
+class Solution {
+public:
+    vector<int> LLTraversal(ListNode *head) {
+       vector<int> vec;
+       stack<int> s;
+        if(head==nullptr){return vec;}
+        ListNode* temp1=head;
+        ListNode* temp2=head;
+        while(temp1!=nullptr){
+            s.push(temp1->data);
+            temp1=temp1->next;
+        }
+        while(temp2!=nullptr){
+            vec.push_back(s.top());
+            s.pop();
+            temp2=temp2->next;
+        }
+
+
+        return vec;
+    }
+};
+
+2)NO STACK
+class Solution {
+public:
+    vector<int> LLTraversal(ListNode *head) {
+        vector<int> vec;
+        ListNode* temp = head;
+
+        while (temp != nullptr) {
+            vec.push_back(temp->data);
+            temp = temp->next;
+        }
+
+        reverse(vec.begin(), vec.end());
+        return vec;
+    }
+};
+
+Can this algorithm be parallelized?
+Traversing a singly linked list cannot be parallelized because each node depends on the next pointer of the previous node.
+However, parallelization is possible for tasks performed on the data after traversal.
+
+Parallelization means splitting a large task into smaller independent pieces and running them at the exact same time across multiple CPU cores (workers/threads),
+rather than doing one step after another on a single core.
+
+nce you finish traversing the linked list and copy the data into vector<int> vec (for example, 1,000,000 numbers), 
+every element has an instant O(1)  (vec[0] through vec[90]) stored right next to each other in memory.
+Core 1 swaps vec[0] with vec[n-1], vec[1] with vec[n-2], etc.
+
+Core 2 simultaneously swaps vec[250000] with vec[n-250001], etc.
