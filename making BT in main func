@@ -1,0 +1,22 @@
+public:
+    // Returns the diameter
+    // measured in edges.
+    int diameterOfBinaryTree(TreeNode* root) {
+        return findDiameter(root);
+    }
+};
+ 
+int main() {
+    TreeNode* root = new TreeNode(1);
+    root->left = new TreeNode(2);
+    root->right = new TreeNode(3);
+    root->left->left = new TreeNode(4);
+    root->left->right = new TreeNode(5);
+ 
+    Solution solution;
+ 
+    cout << solution.diameterOfBinaryTree(root)
+         << endl;
+ 
+    return 0;
+}
