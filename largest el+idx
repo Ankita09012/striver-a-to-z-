@@ -1,0 +1,54 @@
+
+#include <iostream>
+#include<vector>
+#include<string>
+using namespace std;
+
+pair<int,int> largestElement(vector<int>& nums) {
+       static int idx=0;
+       int largest=nums[0];
+       for (int i=1;i<nums.size();i++){
+        
+        if(nums[i]>largest){
+            largest=nums[i];
+            idx=i;
+        }
+       }
+       return make_pair(largest,idx);
+    }
+
+int main() {
+    vector<int> nums={1,2,3,4,5,3,8};
+    pair<int,int> pair =largestElement(nums);
+    cout<<"max value = " << pair.first<<" "<<"idx="<<pair.second<<endl;
+    return 0;
+}
+Time Complexity: O(N), where N represents the number of elements. Every element is examined once.
+Space Complexity: O(1), because only (largest) requires auxiliary storage.
+
+How would you handle an empty array or invalid input?
+Check if the array is empty at the beginning. If it is, return a specific value (e.g., None) or raise an error.
+Example: Input: nums = [] Output: None or raise a "ValueError: Array is empty"
+
+
+//BF
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int largestElement(const vector<int>& nums) {
+        // Sort a copy to preserve the original arrangement.
+        vector<int> sortedNums = nums;
+        sort(sortedNums.begin(), sortedNums.end());
+
+        return sortedNums.back();
+
+      //NOTE SORT(BEGIN,END) , (FRONT,BACK)
+    }
+};
+
+int main() {
+    vector<int> nums = {5, 2, 9, 1}
+    Solution solution;
+         cout<< solution.largestElement(nums) << endl;return 0;}
+ O(N log N)-->tc,sc-->O(n)
